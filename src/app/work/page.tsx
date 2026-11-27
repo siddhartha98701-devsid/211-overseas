@@ -78,7 +78,7 @@ export default function WorkOverviewPage() {
       </section>
 
       {/* Country Focus: UAE, Germany and Greece */}
-      <section className="py-20 border-b border-[#E6DDCC] bg-white">
+      <section id="destinations" className="py-20 border-b border-[#E6DDCC] bg-white scroll-mt-24">
         <div className="max-w-[1280px] mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#A33E11] block mb-2">
@@ -271,7 +271,7 @@ export default function WorkOverviewPage() {
       </section>
 
       {/* Closing Consultation & CV Submission */}
-      <section className="py-20 bg-[#FBF8F1]">
+      <section id="shortlist-form" className="py-20 bg-[#FBF8F1] scroll-mt-24">
         <div className="max-w-[1280px] mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">

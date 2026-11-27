@@ -1,22 +1,37 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { siteContent } from '@/content/site';
 
 interface DestinationLeadFormProps {
   destination: string;
   className?: string;
+  prefilledItem?: string;
+  isHighlighted?: boolean;
+  onClearPrefilledItem?: () => void;
 }
 
-export function DestinationLeadForm({ destination, className = '' }: DestinationLeadFormProps) {
+export function DestinationLeadForm({
+  destination,
+  className = '',
+  prefilledItem = '',
+  isHighlighted = false,
+  onClearPrefilledItem,
+}: DestinationLeadFormProps) {
   const [fullName, setFullName] = useState('');
   const [mobile, setMobile] = useState('');
-  const [course, setCourse] = useState('');
+  const [course, setCourse] = useState(prefilledItem || '');
   const [qualification, setQualification] = useState('');
   const [consent, setConsent] = useState(true);
   const [faxNumber, setFaxNumber] = useState(''); // honeypot
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => {
+    if (prefilledItem) {
+      setCourse(prefilledItem);
+    }
+  }, [prefilledItem]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -95,7 +110,11 @@ export function DestinationLeadForm({ destination, className = '' }: Destination
     <form
       id="destination-lead-form"
       onSubmit={handleSubmit}
-      className={`bg-white border border-[#E6DDCC] p-6 lg:p-8 shadow-[0_16px_32px_rgba(0,34,43,0.06)] flex flex-col gap-4 text-left scroll-mt-28 ${className}`}
+      className={`bg-white border p-6 lg:p-8 shadow-[0_16px_32px_rgba(0,34,43,0.06)] flex flex-col gap-4 text-left scroll-mt-28 transition-all duration-300 ${
+        isHighlighted
+          ? 'border-[#A33E11] ring-4 ring-[#A33E11]/30 shadow-[0_0_24px_rgba(163,62,17,0.25)] scale-[1.01]'
+          : 'border-[#E6DDCC]'
+      } ${className}`}
     >
       <div>
         <div className="inline-block px-2.5 py-1 bg-[#F3EBDD] text-[#A33E11] text-[11px] font-semibold uppercase tracking-wider mb-2">
@@ -108,6 +127,33 @@ export function DestinationLeadForm({ destination, className = '' }: Destination
           Share your academic plans for a tailored course and university assessment.
         </p>
       </div>
+
+      {/* Selected Item Notification Badge */}
+      {prefilledItem && (
+        <div className="bg-[#FAF8F5] border-l-4 border-[#A33E11] p-3 rounded-xs flex items-center justify-between gap-2 shadow-xs">
+          <div className="min-w-0">
+            <span className="text-[10px] uppercase font-bold text-[#A33E11] tracking-wider block">
+              Selected for Consultation
+            </span>
+            <p className="text-xs font-semibold text-[#1B1C1A] truncate">
+              {prefilledItem}
+            </p>
+          </div>
+          {onClearPrefilledItem && (
+            <button
+              type="button"
+              onClick={() => {
+                onClearPrefilledItem();
+                setCourse('');
+              }}
+              className="text-[#71787B] hover:text-[#A33E11] text-[11px] uppercase font-bold tracking-wider px-2 py-1 rounded hover:bg-black/5 transition-colors shrink-0 cursor-pointer"
+              title="Clear selection"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+      )}
 
       <input
         type="text"

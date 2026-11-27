@@ -894,6 +894,33 @@ export function DestinationTemplate({ data, destinationName }: { data: Destinati
   const [selectedUni, setSelectedUni] = useState<string>(defaultUni);
   const currentUni = selectedUni || defaultUni;
 
+  const [prefilledItem, setPrefilledItem] = useState<string>('');
+  const [formHighlighted, setFormHighlighted] = useState(false);
+
+  const handleSelectForForm = (itemName?: string) => {
+    if (itemName) {
+      setPrefilledItem(itemName);
+    }
+    setFormHighlighted(true);
+    setTimeout(() => setFormHighlighted(false), 2400);
+
+    // Smooth scroll to form accounting for fixed header (72px)
+    const formEl = document.getElementById('destination-lead-form') || document.getElementById('enquiry');
+    if (formEl) {
+      const yOffset = -90;
+      const y = formEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+
+    // Auto-focus the name input so the user can immediately type
+    setTimeout(() => {
+      const inputEl = document.getElementById('dest-lead-name') as HTMLInputElement | null;
+      if (inputEl) {
+        inputEl.focus();
+      }
+    }, 300);
+  };
+
   const carouselRef = useRef<HTMLDivElement>(null);
   const pillsRef = useRef<HTMLDivElement>(null);
   const scrollDebounceRef = useRef<NodeJS.Timeout | null>(null);
@@ -1050,18 +1077,20 @@ export function DestinationTemplate({ data, destinationName }: { data: Destinati
                 </p>
               )}
               <div className="flex flex-wrap items-center gap-4 mt-6">
-                <a
-                  href="#enquiry"
-                  className="px-6 py-3 bg-[#A33E11] hover:bg-[#85320D] text-white text-xs font-semibold uppercase tracking-widest transition-colors shadow-sm"
+                <button
+                  type="button"
+                  onClick={() => handleSelectForForm()}
+                  className="px-6 py-3 bg-[#A33E11] hover:bg-[#85320D] text-white text-xs font-semibold uppercase tracking-widest transition-colors shadow-sm cursor-pointer"
                 >
                   {data.hero.primaryButton || `Explore ${destinationName} Universities`}
-                </a>
-                <a
-                  href="#enquiry"
-                  className="px-6 py-3 border border-white/40 hover:bg-white/10 text-white text-xs font-semibold uppercase tracking-widest transition-colors"
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectForForm()}
+                  className="px-6 py-3 border border-white/40 hover:bg-white/10 text-white text-xs font-semibold uppercase tracking-widest transition-colors cursor-pointer"
                 >
                   {data.hero.secondaryButton || 'Find My Study Options'}
-                </a>
+                </button>
               </div>
             </div>
 
@@ -1525,10 +1554,7 @@ export function DestinationTemplate({ data, destinationName }: { data: Destinati
                     return (
                       <div
                         key={course}
-                        onClick={() => {
-                          const formEl = document.getElementById('destination-lead-form') || document.querySelector('form');
-                          if (formEl) formEl.scrollIntoView({ behavior: 'smooth' });
-                        }}
+                        onClick={() => handleSelectForForm(course)}
                         className="w-[82vw] max-w-[340px] sm:w-[320px] shrink-0 snap-start bg-[#FAF8F5] border border-[#E6DDCC] rounded-xl overflow-hidden hover:border-[#A33E11] hover:shadow-lg transition-all duration-300 flex flex-col justify-between group cursor-pointer"
                       >
                         {/* 16:10 Topic Photographic Header */}
@@ -1669,13 +1695,14 @@ export function DestinationTemplate({ data, destinationName }: { data: Destinati
                       ))}
                     </div>
                   </div>
-                  <a
-                    href={data.featuredInstitution.ctaHref || '#enquiry'}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#A33E11] hover:bg-[#85320D] text-white text-xs font-semibold uppercase tracking-widest transition-colors rounded-xl shadow-xs"
+                  <button
+                    type="button"
+                    onClick={() => handleSelectForForm(data.featuredInstitution?.headline || '')}
+                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#A33E11] hover:bg-[#85320D] text-white text-xs font-semibold uppercase tracking-widest transition-colors rounded-xl shadow-xs cursor-pointer"
                   >
                     <span>{data.featuredInstitution.ctaLabel || 'Explore Pathway'}</span>
                     <ChevronRight size={14} />
-                  </a>
+                  </button>
                 </div>
               )}
 
@@ -1696,6 +1723,7 @@ export function DestinationTemplate({ data, destinationName }: { data: Destinati
                           setSelectedUni(uni);
                           scrollToUni(idx);
                           scrollPillIntoView(idx);
+                          handleSelectForForm(uni);
                         }}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                           active
@@ -1800,6 +1828,7 @@ export function DestinationTemplate({ data, destinationName }: { data: Destinati
                           setSelectedUni(uni);
                           scrollToUni(idx);
                           scrollPillIntoView(idx);
+                          handleSelectForForm(uni);
                         }}
                         className={`w-[85vw] max-w-[340px] sm:w-[320px] bg-white rounded-2xl shadow-md overflow-hidden border snap-start shrink-0 flex flex-col justify-between transition-all cursor-pointer ${
                           isSelected
@@ -1917,7 +1946,8 @@ export function DestinationTemplate({ data, destinationName }: { data: Destinati
                         return (
                           <div
                             key={item}
-                            className="w-[76vw] sm:w-[280px] shrink-0 snap-start bg-white border border-[#E6DDCC] rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-[#A33E11] transition-all flex flex-col justify-between group"
+                            onClick={() => handleSelectForForm(item)}
+                            className="w-[76vw] sm:w-[280px] shrink-0 snap-start bg-white border border-[#E6DDCC] rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-[#A33E11] transition-all flex flex-col justify-between group cursor-pointer"
                           >
                             {/* Photographic Campus Header */}
                             <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#00222B] shrink-0">
@@ -1956,12 +1986,11 @@ export function DestinationTemplate({ data, destinationName }: { data: Destinati
                               </div>
                               <button
                                 type="button"
-                                onClick={() => {
-                                  setSelectedUni(item);
-                                  const formEl = document.getElementById('enquiry') || document.getElementById('destination-lead-form');
-                                  if (formEl) formEl.scrollIntoView({ behavior: 'smooth' });
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleSelectForForm(item);
                                 }}
-                                className="mt-3 text-[11px] font-semibold text-[#A33E11] hover:underline flex items-center gap-1 cursor-pointer"
+                                className="mt-3 text-[11px] font-semibold text-[#A33E11] hover:text-[#85320D] flex items-center gap-1 cursor-pointer py-1 group-hover:translate-x-0.5 transition-transform"
                               >
                                 <span>Select for consultation</span>
                                 <ChevronRight size={12} />
@@ -3170,7 +3199,12 @@ export function DestinationTemplate({ data, destinationName }: { data: Destinati
           {/* Right Column: Pre-selected Lead Capture Form & Direct Line */}
           <aside className="lg:col-span-4 space-y-6">
             <div id="enquiry" className="sticky top-28 scroll-mt-28">
-              <DestinationLeadForm destination={destinationName} />
+              <DestinationLeadForm
+                destination={destinationName}
+                prefilledItem={prefilledItem}
+                isHighlighted={formHighlighted}
+                onClearPrefilledItem={() => setPrefilledItem('')}
+              />
 
               <div className="mt-6 bg-[#00222B] text-white p-6 border-t-4 border-[#A33E11]">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#FC7F4E] block mb-1">
