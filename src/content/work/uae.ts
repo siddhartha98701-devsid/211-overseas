@@ -187,7 +187,7 @@ export const workUaeContent = {
     headline: 'Explore Verified Career Opportunities in the UAE',
     ctas: {
       primary: { label: 'Explore Verified UAE Openings', href: '/work/openings' },
-      secondary: { label: 'Inquire for UAE Assessment', href: '#work-enquiry' },
+      secondary: { label: 'Check UAE Eligibility', href: '#work-enquiry' },
     },
   },
 } as const;

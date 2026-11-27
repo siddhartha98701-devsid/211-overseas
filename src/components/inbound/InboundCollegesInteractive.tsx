@@ -715,7 +715,7 @@ export function InboundCollegesInteractive() {
                 onClick={handleApplyClick}
                 className="btn-shine bg-[#A33E11] hover:bg-[#85320D] text-white px-6 py-3 text-xs uppercase tracking-widest font-semibold transition-colors rounded-[2px] cursor-pointer inline-flex items-center gap-2"
               >
-                <span>Inquire for {activeCollege.shortName}</span>
+                <span>Explore {activeCollege.shortName}</span>
                 <ChevronRight size={14} />
               </button>
 

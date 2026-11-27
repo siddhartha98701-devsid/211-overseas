@@ -342,7 +342,7 @@ export default function InvestPage() {
                       href="#consultation"
                       className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#A33E11] hover:text-[#85320D]"
                     >
-                      <span>Enquire regarding {d.name}</span>
+                      <span>Explore {d.name}</span>
                       <ChevronRight size={13} />
                     </Link>
                   </div>

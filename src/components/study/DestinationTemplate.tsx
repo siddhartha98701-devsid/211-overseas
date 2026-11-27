@@ -1569,11 +1569,7 @@ export function DestinationTemplate({ data, destinationName }: { data: Destinati
                             </p>
                           </div>
 
-                          <div className="pt-3 border-t border-[#E6DDCC]/70 pl-6 flex items-center justify-between">
-                            <span className="text-[11px] font-semibold text-[#A33E11] uppercase tracking-wider group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
-                              <span>Inquire Course</span>
-                              <ChevronRight size={13} />
-                            </span>
+                          <div className="pt-2 border-t border-[#E6DDCC]/70 pl-6 flex items-center justify-end">
                             <span className="text-[10px] font-mono font-semibold text-[#71787B]">
                               0{idx + 1}/{totalStr}
                             </span>
@@ -1677,7 +1673,7 @@ export function DestinationTemplate({ data, destinationName }: { data: Destinati
                     href={data.featuredInstitution.ctaHref || '#enquiry'}
                     className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#A33E11] hover:bg-[#85320D] text-white text-xs font-semibold uppercase tracking-widest transition-colors rounded-xl shadow-xs"
                   >
-                    <span>{data.featuredInstitution.ctaLabel || 'Inquire About Pathway'}</span>
+                    <span>{data.featuredInstitution.ctaLabel || 'Explore Pathway'}</span>
                     <ChevronRight size={14} />
                   </a>
                 </div>
@@ -1873,25 +1869,6 @@ export function DestinationTemplate({ data, destinationName }: { data: Destinati
                               </div>
                             </div>
                           </div>
-
-                          {/* CTA Button */}
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedUni(uni);
-                              const formEl = document.getElementById('destination-lead-form') || document.querySelector('form');
-                              if (formEl) formEl.scrollIntoView({ behavior: 'smooth' });
-                            }}
-                            className={`w-full text-xs font-bold uppercase tracking-wider py-2.5 rounded-xl text-center transition-colors cursor-pointer shadow-xs active:scale-98 inline-flex items-center justify-center gap-1.5 ${
-                              isSelected
-                                ? 'bg-[#A33E11] hover:bg-[#85320D] text-white'
-                                : 'bg-[#FAF8F5] hover:bg-[#A33E11] text-[#1B1C1A] hover:text-white border border-[#E6DDCC]'
-                            }`}
-                          >
-                            <span>Inquire for {monogram || 'Uni'}</span>
-                            <ChevronRight size={13} />
-                          </button>
                         </div>
                       </div>
                     );

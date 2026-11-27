@@ -50,7 +50,7 @@ export const japanContent = {
       'Official student visa sponsorship for long-term intensive study',
       'Rich cultural immersion activities including tea ceremony, calligraphy and homestay living',
     ],
-    ctaLabel: 'Inquire About Kudan Language Pathway',
+    ctaLabel: 'Explore Kudan Language Pathway',
     ctaHref: '#enquiry',
   },
 

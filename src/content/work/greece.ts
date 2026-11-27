@@ -207,7 +207,7 @@ export const workGreeceContent = {
     headline: 'Explore Mediterranean Hospitality Career Opportunities',
     ctas: {
       primary: { label: 'Explore Verified Greece Openings', href: '/work/openings' },
-      secondary: { label: 'Inquire for Seasonal Intake', href: '#work-enquiry' },
+      secondary: { label: 'Explore Seasonal Intake', href: '#work-enquiry' },
     },
   },
 } as const;

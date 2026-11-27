@@ -187,7 +187,7 @@ export const workGermanyContent = {
     headline: 'Begin Your German Healthcare Chapter with Honest, Structured Guidance',
     ctas: {
       primary: { label: 'Explore Germany Healthcare Openings', href: '/work/openings' },
-      secondary: { label: 'Inquire for Recognition Review', href: '#work-enquiry' },
+      secondary: { label: 'Check Recognition Eligibility', href: '#work-enquiry' },
     },
   },
 } as const;
